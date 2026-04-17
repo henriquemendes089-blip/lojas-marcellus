@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento — Lojas Marcellus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --r: #d90000;
+      --rb: #ff1a1a;
+      --bk: #070707;
+      --d2: #111111;
+      --d3: #1a1a1a;
+      --br: rgba(255,255,255,.07);
+      --fs: 'Rajdhani', sans-serif;
+      --fm: 'Montserrat', sans-serif;
+      --fb: 'Bebas Neue', cursive;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bk);
+      color: #fff;
+      font-family: var(--fm);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    .f-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--br);
+      background: rgba(7,7,7,.96);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .f-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .f-logo img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .f-logo-text {
+      font-family: var(--fs);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .f-logo-text span { color: var(--r); }
+    .f-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: 1px solid var(--br);
+      color: #777;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-family: var(--fs);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all .25s;
+      text-decoration: none;
+    }
+    .f-back-btn:hover { color: #fff; border-color: rgba(255,255,255,.2); }
+
+    /* ── PROGRESS ── */
+    .progress-wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 28px 32px 0;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--fs);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 9px;
+    }
+    .progress-meta .pct { color: var(--r); }
+    .progress-bar {
+      height: 3px;
+      background: var(--d3);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--r), #ff4444);
+      border-radius: 3px;
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── MAIN ── */
+    .f-main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 44px 24px 72px;
+    }
+    .f-container {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    /* ── STEP ── */
+    .step { display: none; }
+    .step.active {
+      display: block;
+      animation: stepIn .38s cubic-bezier(.4,0,.2,1);
+    }
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-eyebrow {
+      font-family: var(--fs);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--r);
+      margin-bottom: 10px;
+    }
+    .step-title {
+      font-family: var(--fb);
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.04;
+      margin-bottom: 10px;
+      letter-spacing: .5px;
+    }
+    .step-sub {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 38px;
+      line-height: 1.7;
+    }
+
+    /* ── OPTION GRID ── */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+    .opt-grid.cols-1 { grid-template-columns: 1fr; }
+    .opt-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .opt-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .full { grid-column: 1 / -1; }
+
+    .opt-card {
+      background: var(--d2);
+      border: 1.5px solid var(--br);
+      border-radius: 10px;
+      padding: 20px 18px;
+      cursor: pointer;
+      transition: all .28s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .opt-card:hover {
+      border-color: var(--r);
+      background: rgba(217,0,0,.07);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(217,0,0,.14);
+    }
+    .opt-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 9px;
+      background: rgba(217,0,0,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      transition: background .28s;
+      overflow: hidden;
+    }
+    .opt-card:hover .opt-icon { background: rgba(217,0,0,.2); }
+    .opt-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+    .opt-text { flex: 1; min-width: 0; }
+    .opt-label {
+      font-family: var(--fs);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .opt-hint {
+      font-size: 11.5px;
+      color: #5a5a5a;
+      line-height: 1.45;
+    }
+
+    /* ── STORE OPTIONS ── */
+    .store-opt {
+      background: var(--d2);
+      border: 1.5px solid var(--br);
+      border-radius: 10px;
+      padding: 20px 22px;
+      cursor: pointer;
+      transition: all .28s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .store-opt:hover {
+      border-color: var(--r);
+      background: rgba(217,0,0,.07);
+      transform: translateX(5px);
+      box-shadow: 0 12px 32px rgba(217,0,0,.13);
+    }
+    .store-opt-info { flex: 1; }
+    .store-opt-badge {
+      font-family: var(--fs);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--r);
+      margin-bottom: 4px;
+    }
+    .store-opt-name {
+      font-family: var(--fs);
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .store-opt-addr {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.4;
+    }
+    .store-opt-arrow {
+      color: var(--r);
+      opacity: .4;
+      flex-shrink: 0;
+      transition: opacity .28s, transform .28s;
+    }
+    .store-opt:hover .store-opt-arrow { opacity: 1; transform: translateX(5px); }
+
+    /* ── SUMMARY BOX ── */
+    .summary-box {
+      background: var(--d3);
+      border: 1px solid var(--br);
+      border-left: 3px solid var(--r);
+      border-radius: 8px;
+      padding: 15px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+    }
+    .summary-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .summary-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--r);
+      flex-shrink: 0;
+    }
+    .summary-val {
+      font-size: 12.5px;
+      color: #ccc;
+      font-weight: 600;
+    }
+
+    /* ── BACK BUTTON ── */
+    .step-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      border: none;
+      color: #444;
+      font-family: var(--fs);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      margin-top: 30px;
+      padding: 0;
+      transition: color .25s;
+    }
+    .step-back:hover { color: #aaa; }
+
+    /* ── SUCCESS STEP ── */
+    .success-wrap {
+      text-align: center;
+      padding: 40px 0 20px;
+    }
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(217,0,0,.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 28px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(217,0,0,.3); }
+      50% { box-shadow: 0 0 0 16px rgba(217,0,0,0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .f-header { padding: 13px 16px; }
+      .progress-wrap { padding: 20px 16px 0; }
+      .f-main { padding: 30px 14px 60px; }
+      .opt-grid { grid-template-columns: 1fr; }
+      .opt-grid.cols-3 { grid-template-columns: 1fr; }
+      .opt-grid.cols-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="f-header">
+    <a href="lojas-marcellus.html" class="f-logo">
+      <img src="logo-marcellus.png.png" alt="Lojas Marcellus">
+      <span class="f-logo-text">LOJAS <span>MARCELLUS</span></span>
+    </a>
+    <a href="lojas-marcellus.html" class="f-back-btn">← Voltar ao site</a>
+  </header>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="prog-label">Passo 1 de 3</span>
+      <span class="pct" id="prog-pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="f-main">
+    <div class="f-container">
+
+      <!-- ═══════════════════════════════════════════
+           STEP 1 — Escolha o serviço
+      ══════════════════════════════════════════════ -->
+      <div class="step active" id="step-1">
+        <div class="step-eyebrow">Atendimento Marcellus</div>
+        <h1 class="step-title">Como podemos<br>te ajudar hoje?</h1>
+        <p class="step-sub">Selecione o que você precisa e vamos encontrar<br>a melhor solução para você.</p>
+        <div class="opt-grid cols-2">
+          <div class="opt-card" onclick="pick('service','assistencia', 'step-2a')">
+            <div class="opt-icon">🔧</div>
+            <div class="opt-text">
+              <div class="opt-label">Assistência Técnica</div>
+              <div class="opt-hint">Conserto, manutenção e reparo</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('service','venda', 'step-3a')">
+            <div class="opt-icon">📱</div>
+            <div class="opt-text">
+              <div class="opt-label">Venda de Celulares</div>
+              <div class="opt-hint">Novo, seminovo ou vender o seu</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('service','acessorios', 'step-4a')">
+            <div class="opt-icon">🎧</div>
+            <div class="opt-text">
+              <div class="opt-label">Acessórios</div>
+              <div class="opt-hint">Capas, películas, carregadores</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('service','importados', 'step-loja')">
+            <div class="opt-icon">🌍</div>
+            <div class="opt-text">
+              <div class="opt-label">Importados</div>
+              <div class="opt-hint">Produtos importados selecionados</div>
+            </div>
+          </div>
+          <div class="opt-card full" onclick="pick('service','outro', 'step-loja')">
+            <div class="opt-icon">💬</div>
+            <div class="opt-text">
+              <div class="opt-label">Outra coisa</div>
+              <div class="opt-hint">Dúvidas, informações ou outros assuntos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           STEP 2A — Qual o problema?
+      ══════════════════════════════════════════════ -->
+      <div class="step" id="step-2a">
+        <div class="step-eyebrow">Assistência Técnica · Passo 2</div>
+        <h1 class="step-title">O que aconteceu<br>com seu aparelho?</h1>
+        <p class="step-sub">Escolha o problema mais próximo da sua situação.</p>
+        <div class="opt-grid cols-2">
+          <div class="opt-card" onclick="pick('problema','Caiu ou sofreu impacto', 'step-2b')">
+            <div class="opt-icon">💥</div>
+            <div class="opt-text">
+              <div class="opt-label">Caiu / Impacto</div>
+              <div class="opt-hint">O aparelho caiu ou bateu forte</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('problema','Entrou em contato com água', 'step-2b')">
+            <div class="opt-icon">💧</div>
+            <div class="opt-text">
+              <div class="opt-label">Molhou / Água</div>
+              <div class="opt-hint">Contato com água ou líquido</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('problema','Tela quebrada ou trincada', 'step-2b')">
+            <div class="opt-icon">🔲</div>
+            <div class="opt-text">
+              <div class="opt-label">Tela quebrada</div>
+              <div class="opt-hint">Trincada, manchada ou sem imagem</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('problema','Bateria estufada ou descarregando rápido', 'step-2b')">
+            <div class="opt-icon">🔋</div>
+            <div class="opt-text">
+              <div class="opt-label">Bateria</div>
+              <div class="opt-hint">Estufada ou acaba muito rápido</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('problema','Não liga ou não carrega', 'step-2b')">
+            <div class="opt-icon">⚡</div>
+            <div class="opt-text">
+              <div class="opt-label">Não liga / não carrega</div>
+              <div class="opt-hint">Sem resposta ou conector com problema</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('problema','Câmera com defeito', 'step-2b')">
+            <div class="opt-icon">📷</div>
+            <div class="opt-text">
+              <div class="opt-label">Câmera</div>
+              <div class="opt-hint">Câmera travada, embaçada ou sem imagem</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('problema','Botões ou conectores com defeito', 'step-2b')">
+            <div class="opt-icon">🔌</div>
+            <div class="opt-text">
+              <div class="opt-label">Botões / Conectores</div>
+              <div class="opt-hint">Botão preso ou conector solto</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('problema','Outro problema', 'step-2b')">
+            <div class="opt-icon">🛠️</div>
+            <div class="opt-text">
+              <div class="opt-label">Outro problema</div>
+              <div class="opt-hint">Vou explicar melhor ao técnico</div>
+            </div>
+          </div>
+        </div>
+        <button class="step-back" onclick="goBack()">← Voltar</button>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           STEP 2B — Qual a marca?
+      ══════════════════════════════════════════════ -->
+      <div class="step" id="step-2b">
+        <div class="step-eyebrow">Assistência Técnica · Passo 3</div>
+        <h1 class="step-title">Qual a marca<br>do aparelho?</h1>
+        <p class="step-sub">Isso ajuda nosso técnico a se preparar para o atendimento.</p>
+        <div class="opt-grid cols-3">
+          <div class="opt-card" onclick="pick('marca','iPhone / Apple', 'step-loja')">
+            <div class="opt-icon"><img src="Apple.png" alt="Apple"></div>
+            <div class="opt-text">
+              <div class="opt-label">iPhone</div>
+              <div class="opt-hint">Apple</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('marca','Samsung', 'step-loja')">
+            <div class="opt-icon"><img src="Samsung.png" alt="Samsung"></div>
+            <div class="opt-text">
+              <div class="opt-label">Samsung</div>
+              <div class="opt-hint">Galaxy / A Series</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('marca','Motorola', 'step-loja')">
+            <div class="opt-icon"><img src="Motorola.png" alt="Motorola"></div>
+            <div class="opt-text">
+              <div class="opt-label">Motorola</div>
+              <div class="opt-hint">Moto G / Edge</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('marca','Xiaomi', 'step-loja')">
+            <div class="opt-icon"><img src="Xiaomi.png" alt="Xiaomi"></div>
+            <div class="opt-text">
+              <div class="opt-label">Xiaomi</div>
+              <div class="opt-hint">Redmi / Note</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('marca','LG', 'step-loja')">
+            <div class="opt-icon"><img src="Lg.png" alt="LG"></div>
+            <div class="opt-text">
+              <div class="opt-label">LG</div>
+              <div class="opt-hint">Velvet / K Series</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('marca','Outra marca', 'step-loja')">
+            <div class="opt-icon"><img src="Outros.png" alt="Outros"></div>
+            <div class="opt-text">
+              <div class="opt-label">Outra marca</div>
+              <div class="opt-hint">Positivo, TCL e mais</div>
+            </div>
+          </div>
+        </div>
+        <button class="step-back" onclick="goBack()">← Voltar</button>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           STEP 3A — Tipo de venda
+      ══════════════════════════════════════════════ -->
+      <div class="step" id="step-3a">
+        <div class="step-eyebrow">Venda de Celulares · Passo 2</div>
+        <h1 class="step-title">O que você<br>está buscando?</h1>
+        <p class="step-sub">Selecione a opção que melhor descreve sua necessidade.</p>
+        <div class="opt-grid cols-2">
+          <div class="opt-card" onclick="pick('venda','Comprar um celular NOVO', 'step-loja')">
+            <div class="opt-icon">✨</div>
+            <div class="opt-text">
+              <div class="opt-label">Celular Novo</div>
+              <div class="opt-hint">Lacrado, garantia de fábrica</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('venda','Comprar um celular SEMINOVO', 'step-loja')">
+            <div class="opt-icon">♻️</div>
+            <div class="opt-text">
+              <div class="opt-label">Celular Seminovo</div>
+              <div class="opt-hint">Revisado, ótimo custo-benefício</div>
+            </div>
+          </div>
+          <div class="opt-card full" onclick="pick('venda','Vender meu celular', 'step-loja')">
+            <div class="opt-icon">💰</div>
+            <div class="opt-text">
+              <div class="opt-label">Vender meu celular</div>
+              <div class="opt-hint">Avaliação gratuita e proposta de compra do seu aparelho</div>
+            </div>
+          </div>
+        </div>
+        <button class="step-back" onclick="goBack()">← Voltar</button>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           STEP 4A — Acessórios: o que quer?
+      ══════════════════════════════════════════════ -->
+      <div class="step" id="step-4a">
+        <div class="step-eyebrow">Acessórios · Passo 2</div>
+        <h1 class="step-title">O que você<br>está procurando?</h1>
+        <p class="step-sub">Selecione o tipo de acessório que deseja.</p>
+        <div class="opt-grid cols-2">
+          <div class="opt-card" onclick="pick('acessorio','Capas', 'step-loja')">
+            <div class="opt-icon">📱</div>
+            <div class="opt-text">
+              <div class="opt-label">Capas</div>
+              <div class="opt-hint">Capas protetoras para seu celular</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('acessorio','Películas', 'step-loja')">
+            <div class="opt-icon">🛡️</div>
+            <div class="opt-text">
+              <div class="opt-label">Películas</div>
+              <div class="opt-hint">Películas 3D, fosca, privacidade</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('acessorio','Carregadores', 'step-loja')">
+            <div class="opt-icon">🔌</div>
+            <div class="opt-text">
+              <div class="opt-label">Carregadores</div>
+              <div class="opt-hint">Turbo, wireless e cabos</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('acessorio','Fones de ouvido', 'step-loja')">
+            <div class="opt-icon">🎧</div>
+            <div class="opt-text">
+              <div class="opt-label">Fones</div>
+              <div class="opt-hint">Com fio, bluetooth e headsets</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('acessorio','Smartwatches', 'step-loja')">
+            <div class="opt-icon">⌚</div>
+            <div class="opt-text">
+              <div class="opt-label">Smartwatches</div>
+              <div class="opt-hint">Relógios inteligentes</div>
+            </div>
+          </div>
+          <div class="opt-card" onclick="pick('acessorio','Outro acessório', 'step-loja')">
+            <div class="opt-icon">🛒</div>
+            <div class="opt-text">
+              <div class="opt-label">Outros</div>
+              <div class="opt-hint">Suportes, power banks e mais</div>
+            </div>
+          </div>
+        </div>
+        <button class="step-back" onclick="goBack()">← Voltar</button>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           STEP LOJA — Escolha a loja
+      ══════════════════════════════════════════════ -->
+      <div class="step" id="step-loja">
+        <div class="step-eyebrow">Quase lá! 🎉</div>
+        <h1 class="step-title">Escolha a sua<br>unidade</h1>
+        <p class="step-sub">Selecione a loja mais próxima de você para ser atendido.</p>
+
+        <div id="summary-wrap"></div>
+
+        <div class="opt-grid cols-1">
+          <div class="store-opt" onclick="goWhatsApp('Rio de Janeiro (SEDE)', '553732225722')">
+            <div class="store-opt-info">
+              <div class="store-opt-badge">⭐ SEDE — Unidade 01</div>
+              <div class="store-opt-name">Loja Rua Rio de Janeiro</div>
+              <div class="store-opt-addr">Rua Rio de Janeiro, 273 — Centro, Divinópolis/MG</div>
+            </div>
+            <svg class="store-opt-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="store-opt" onclick="goWhatsApp('Av. Antônio Olímpio', '553732144321')">
+            <div class="store-opt-info">
+              <div class="store-opt-badge">Unidade 02</div>
+              <div class="store-opt-name">Loja Av. Antônio Olímpio</div>
+              <div class="store-opt-addr">Av. Antônio Olímpio de Morais, 321 — Centro, Divinópolis/MG</div>
+            </div>
+            <svg class="store-opt-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="store-opt" onclick="goWhatsApp('Perdigão', '5537999195718')">
+            <div class="store-opt-info">
+              <div class="store-opt-badge">Unidade 03</div>
+              <div class="store-opt-name">Loja Perdigão</div>
+              <div class="store-opt-addr">Av. Dom Cristiano, 980 — Perdigão/MG</div>
+            </div>
+            <svg class="store-opt-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+        <button class="step-back" onclick="goBack()">← Voltar</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /* ── STATE ── */
+    const S = { service: null, problema: null, marca: null, venda: null, acessorio: null };
+    let nav = ['step-1'];
+
+    /* ── PROGRESS CONFIG ── */
+    const prog = {
+      'step-1':   { step: 1, total: 3 },
+      'step-2a':  { step: 2, total: 4 },
+      'step-2b':  { step: 3, total: 4 },
+      'step-3a':  { step: 2, total: 3 },
+      'step-4a':  { step: 2, total: 3 },
+      'step-loja':{ step: 3, total: 3 },
+    };
+
+    /* ── SHOW STEP ── */
+    function showStep(id) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      updateProgress(id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ── PICK OPTION ── */
+    function pick(key, value, nextStep) {
+      S[key] = value;
+      nav.push(nextStep);
+      if (nextStep === 'step-loja') buildSummary();
+      showStep(nextStep);
+    }
+
+    /* ── GO BACK ── */
+    function goBack() {
+      if (nav.length <= 1) return;
+      nav.pop();
+      const prev = nav[nav.length - 1];
+      showStep(prev);
+    }
+
+    /* ── UPDATE PROGRESS BAR ── */
+    function updateProgress(id) {
+      const p = prog[id] || { step: 1, total: 3 };
+      const pct = Math.round((p.step / p.total) * 100);
+      document.getElementById('prog-fill').style.width = pct + '%';
+      document.getElementById('prog-label').textContent = `Passo ${p.step} de ${p.total}`;
+      document.getElementById('prog-pct').textContent = pct + '%';
+    }
+
+    /* ── BUILD SUMMARY ── */
+    function buildSummary() {
+      const map = {
+        assistencia: '🔧 Assistência Técnica',
+        venda:       '📱 Venda de Celulares',
+        acessorios:  '🎧 Acessórios',
+        importados:  '🌍 Importados',
+        outro:       '💬 Outra coisa',
+      };
+      const items = [];
+      if (S.service)   items.push(map[S.service] || S.service);
+      if (S.problema)  items.push(S.problema);
+      if (S.marca)     items.push(S.marca);
+      if (S.venda)     items.push(S.venda);
+      if (S.acessorio) items.push(S.acessorio);
+
+      const wrap = document.getElementById('summary-wrap');
+      if (!items.length) { wrap.innerHTML = ''; return; }
+
+      wrap.innerHTML = `<div class="summary-box">
+        ${items.map(i => `
+          <div class="summary-item">
+            <div class="summary-dot"></div>
+            <div class="summary-val">${i}</div>
+          </div>`).join('')}
+      </div>`;
+    }
+
+    /* ── BUILD WHATSAPP MESSAGE ── */
+    function buildMsg(storeName) {
+      let msg = `Olá, Lojas Marcellus!\n\n`;
+
+      if (S.service === 'assistencia') {
+        msg += `*Assistência Técnica*\n`;
+        msg += `Problema: ${S.problema}\n`;
+        msg += `Aparelho: ${S.marca}\n\n`;
+        msg += `Gostaria de um orçamento, por favor.`;
+      } else if (S.service === 'venda') {
+        msg += `*Venda de Celulares*\n`;
+        msg += `Interesse: ${S.venda}\n\n`;
+        msg += `Gostaria de mais informações.`;
+      } else if (S.service === 'acessorios') {
+        msg += `*Acessórios*\n`;
+        msg += `Interesse: ${S.acessorio}\n\n`;
+        msg += `Gostaria de mais informações.`;
+      } else if (S.service === 'importados') {
+        msg += `*Importados*\n\n`;
+        msg += `Gostaria de conhecer os produtos importados disponíveis.`;
+      } else {
+        msg += `*Informações gerais*\n\n`;
+        msg += `Gostaria de mais informações.`;
+      }
+
+      return msg;
+    }
+
+    /* ── REDIRECT TO WHATSAPP ── */
+    function goWhatsApp(storeName, waNumber) {
+      const msg = buildMsg(storeName);
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    /* ── INIT: lê serviço via URL hash ── */
+    document.addEventListener('DOMContentLoaded', function() {
+      // hash formato: #servico  ou  #acessorios:Nome do acessorio
+      const hash = decodeURIComponent(window.location.hash.slice(1)); // remove o # e decodifica
+      if (!hash) { updateProgress('step-1'); return; }
+
+      const parts = hash.split(':');
+      const svc = parts[0];
+      const acc  = parts.slice(1).join(':'); // junta caso haja : no nome
+
+      const valid = ['assistencia','venda','acessorios','importados','outro'];
+      if (!valid.includes(svc)) { updateProgress('step-1'); return; }
+
+      S.service = svc;
+
+      // Se vier com acessório específico, pula step-4a e vai direto para a loja
+      if (svc === 'acessorios' && acc) {
+        S.acessorio = acc;
+        buildSummary();
+        nav = ['step-1', 'step-4a', 'step-loja'];
+        showStep('step-loja');
+        return;
+      }
+
+      const nextMap = {
+        assistencia: 'step-2a',
+        venda:       'step-3a',
+        acessorios:  'step-4a',
+        importados:  'step-loja',
+        outro:       'step-loja',
+      };
+      const next = nextMap[svc];
+      if (next === 'step-loja') buildSummary();
+      nav = ['step-1', next];
+      showStep(next);
+    });
+  </script>
+
+</body>
+</html>
